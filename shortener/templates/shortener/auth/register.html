@@ -1,0 +1,38 @@
+{% extends 'shortener/base.html' %}
+
+{% block title %}Sign Up — ShortLink{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card stat-card p-4 p-md-5">
+                <h1 class="h4 text-center mb-4">Create Account</h1>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">{{ field.errors }}</div>
+                        {% endif %}
+                        {% if field.help_text %}
+                        <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-brand w-100 mb-3">Sign Up</button>
+                </form>
+
+                <p class="text-center text-muted mb-0">
+                    Already have an account? <a href="{% url 'shortener:login' %}">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'shortener/base.html' %}
+
+{% block title %}ShortLink — Free URL Shortener{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero-section p-5 mb-5 text-center">
+        <h1 class="display-5 fw-bold mb-3">Shorten your links, track the clicks</h1>
+        <p class="lead mb-4 opacity-75">
+            Create short, memorable URLs and monitor analytics — built with Django.
+        </p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'shortener:url_create' %}" class="btn btn-light btn-lg">
+                <i class="bi bi-scissors"></i> Shorten a URL
+            </a>
+        {% else %}
+            <a href="{% url 'shortener:register' %}" class="btn btn-light btn-lg me-2">Get Started Free</a>
+            <a href="{% url 'shortener:login' %}" class="btn btn-outline-light btn-lg">Login</a>
+        {% endif %}
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card h-100 p-4 text-center">
+                <i class="bi bi-lightning-charge text-primary fs-1 mb-3"></i>
+                <h5>Instant Shortening</h5>
+                <p class="text-muted mb-0">Paste any long URL and get a secure short link in seconds.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100 p-4 text-center">
+                <i class="bi bi-graph-up text-primary fs-1 mb-3"></i>
+                <h5>Click Analytics</h5>
+                <p class="text-muted mb-0">Track clicks, creation date, and last access time for every link.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100 p-4 text-center">
+                <i class="bi bi-shield-check text-primary fs-1 mb-3"></i>
+                <h5>Your Links, Private</h5>
+                <p class="text-muted mb-0">Each user manages only their own URLs with secure authentication.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
